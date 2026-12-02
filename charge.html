@@ -251,76 +251,10 @@ body{
   </div>
 </section>
 
-<!-- [5단계-0 임시] 해설 점검 끝나면 원복 — 결제 중단 공지. 원복 시 이 section 을 지운다. -->
+<!-- 충전팩 결제 안내 -->
 <section class="section">
   <div class="container section-center">
-    <div class="info-box" style="text-align:center;font-weight:600;line-height:1.8;word-break:keep-all;">정식 오픈 전 콘텐츠 최종 점검 중입니다. 점검이 끝나는 대로 유료 가입(결제)과 무료 체험 문제를 열고 이 자리에서 안내드리겠습니다.</div>
-  </div>
-</section>
-
-<!-- PAYMENT -->
-<!-- [5단계-0 임시] 해설 점검 끝나면 원복 — 입금 계좌 안내·「이메일 주소 복사」·「양식 복사」 숨김. 원래 태그: <section class="section"> -->
-<section class="section" style="display:none;">
-  <div class="container section-center">
-    <h2 class="section-title">결제 <span class="hl">방법</span></h2>
-    <p class="section-desc">무통장 입금 후 운영자가 직접 충전해 드립니다.</p>
-    <div class="pay-wrap">
-      <div class="pay-step">
-        <div class="pay-num">1</div>
-        <div class="pay-body">
-          <h3>충전팩 선택</h3>
-          <p>원하는 충전팩(50회 / 100회 / 150회)을 선택합니다.</p>
-        </div>
-      </div>
-      <div class="pay-step">
-        <div class="pay-num">2</div>
-        <div class="pay-body">
-          <h3>계좌로 입금</h3>
-          <p>아래 계좌로 선택한 충전팩 금액을 입금합니다.</p>
-          <!-- [5단계-0 임시] 해설 점검 끝나면 원복 — 페이지 소스로도 읽히지 않게 입금 계좌 상자(acct-box: 은행·계좌번호·예금주 세 줄)를 HTML 에서 지움.
-               원래 세 줄의 값은 sonnet55-test/tmp-step5/step0/배포보고.md 「원복용 계좌 정보」에 있음. -->
-          <div class="acct-box">
-          </div>
-        </div>
-      </div>
-      <div class="pay-step">
-        <div class="pay-num">3</div>
-        <div class="pay-body">
-          <h3>입금 사실 알리기</h3>
-          <p>입금 후 <strong style="color:var(--primary-bright)">keytrend777@gmail.com</strong> 으로 입금 사실을 알려주세요. 다음 정보를 적어주시면 빠르게 처리됩니다.</p>
-          <div class="mail-fields">
-            <div class="mf">입금자명: <span>—</span></div>
-            <div class="mf">금액: <span>—</span></div>
-            <div class="mf">충전팩 종류(50회 / 100회 / 150회): <span>—</span></div>
-            <div class="mf">keytrend 가입 계정 이메일(충전 대상 확인용): <span>—</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="pay-step">
-        <div class="pay-num">4</div>
-        <div class="pay-body">
-          <h3>충전 완료</h3>
-          <p>입금이 확인되면 운영자가 직접 충전해 드립니다.</p>
-        </div>
-      </div>
-      <div class="pay-cta">
-        <p class="pay-cta-lead">아래 이메일로 입금 사실을 보내주세요.</p>
-        <div class="copy-email">
-          <span class="copy-email-addr">keytrend777@gmail.com</span>
-          <button type="button" class="btn-copy" id="copyEmailBtn" onclick="copyEmail()">이메일 주소 복사</button>
-        </div>
-        <div class="mail-form">
-          <p class="mail-form-title">메일에 적을 내용</p>
-          <ul class="mail-form-list">
-            <li>입금자명:</li>
-            <li>금액:</li>
-            <li>충전팩 종류(50회/100회/150회):</li>
-            <li>keytrend 가입 계정 이메일:</li>
-          </ul>
-          <button type="button" class="btn-copy" id="copyFormBtn" onclick="copyForm()">양식 복사</button>
-        </div>
-      </div>
-    </div>
+    <div class="info-box" style="text-align:center;font-weight:600;line-height:1.8;word-break:keep-all;">충전팩 카드 결제는 준비 중입니다. 준비가 끝나는 대로 이 자리에서 안내드리겠습니다.</div>
   </div>
 </section>
 
@@ -336,54 +270,6 @@ body{
 window.addEventListener('scroll',()=>{
   document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)
 })
-
-// 클립보드 복사 (navigator.clipboard 우선, 실패 시 execCommand 폴백 — file:// 에서도 동작)
-function fallbackCopy(text){
-  return new Promise(function(resolve,reject){
-    var ta=document.createElement('textarea');
-    ta.value=text;
-    ta.setAttribute('readonly','');
-    ta.style.position='fixed';
-    ta.style.top='-9999px';
-    ta.style.left='-9999px';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    var ok=false;
-    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
-    document.body.removeChild(ta);
-    ok?resolve():reject(new Error('copy failed'));
-  });
-}
-function copyText(text){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    return navigator.clipboard.writeText(text).catch(function(){return fallbackCopy(text);});
-  }
-  return fallbackCopy(text);
-}
-function flashCopied(btn){
-  if(btn.dataset.resetting)return;
-  var orig=btn.textContent;
-  btn.dataset.resetting='1';
-  btn.textContent='복사됨!';
-  btn.classList.add('copied');
-  setTimeout(function(){
-    btn.textContent=orig;
-    btn.classList.remove('copied');
-    delete btn.dataset.resetting;
-  },1500);
-}
-function copyEmail(){
-  copyText('keytrend777@gmail.com').then(function(){
-    flashCopied(document.getElementById('copyEmailBtn'));
-  });
-}
-function copyForm(){
-  var text='입금자명:\n금액:\n충전팩 종류(50회/100회/150회):\nkeytrend 가입 계정 이메일:';
-  copyText(text).then(function(){
-    flashCopied(document.getElementById('copyFormBtn'));
-  });
-}
 </script>
 </body>
 </html>
