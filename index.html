@@ -874,73 +874,6 @@ body{
   </div>
 </section>
 
-<!-- CHECKOUT -->
-<!-- [HIDE] CTA 섹션 일시 숨김 (다시 노출 시 아래 section의 display:none 제거) -->
-<section class="checkout" id="start" style="display:none;">
-<h2>수능 영어, 더 이상<br><span class="hl">혼자 고민하지 마세요</span></h2>
-<p>지금 시작하면 다양한 문항과 풀리 (Pooly)를 바로 만날 수 있습니다</p>
-<div class="checkout-box" id="co-box">
-    <!-- Step 0: Thinkific 가입 확인 -->
-    <div id="co-step0">
-        <h3>시작하기</h3>
-        <p style="color:#9ba3b5;font-size:14px;margin-bottom:20px;line-height:1.7;">Key Trend를 이용하려면 먼저 회원가입이 필요합니다.</p>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-            <button class="co-btn co-btn-primary" onclick="document.getElementById('co-step0').style.display='none';document.getElementById('co-auth').style.display='block';">이미 회원가입했어요 ✓</button>
-            <a href="https://learn.keytrend.co.kr/signup" class="co-btn" style="display:block;text-align:center;background:transparent;border:1px solid rgba(99,102,241,.4);color:#818cf8;padding:14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;">회원가입하기 →</a>
-            <p style="color:#666;font-size:12px;text-align:center;margin-top:4px;">회원가입 후 이 페이지로 돌아와 아래 버튼을 눌러주세요</p>
-            <button class="co-btn" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#9ba3b5;padding:10px;border-radius:8px;font-size:13px;cursor:pointer;" onclick="document.getElementById('co-step0').style.display='none';document.getElementById('co-auth').style.display='block';">가입 완료했어요, 다음 단계로 →</button>
-        </div>
-    </div>
-    <!-- Step 1: 이메일 확인 -->
-    <div id="co-auth" style="display:none">
-        <h3 id="co-auth-title">이메일 확인 & 결제</h3>
-        <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;color:#9ba3b5;line-height:1.6;">
-            💡 <strong style="color:#60a5fa">회원가입 시 사용한 이메일</strong>을 그대로 입력하세요.
-        </div>
-        <div id="co-auth-msg" class="co-msg"></div>
-        <div class="co-field">
-            <label>이메일</label>
-            <input type="email" id="co-email" placeholder="이메일 입력">
-        </div>
-        <!-- [추천보너스 일시중단 2026-06-24] 추천 코드 입력란 숨김. 재개 시 display:none 제거 -->
-        <div class="co-field" style="display:none;">
-            <label>추천 코드 (선택사항)</label>
-            <input type="text" id="co-referral" placeholder="추천 코드가 있으면 입력" maxlength="8" style="text-transform:uppercase;">
-            <div id="co-referral-msg" style="font-size:12px;margin-top:4px;color:#888;"></div>
-        </div>
-        <button class="co-btn co-btn-primary" id="co-auth-btn" onclick="doAuth()">다음 →</button>
-        <p style="color:#666;font-size:12px;text-align:center;margin-top:12px;cursor:pointer;" onclick="document.getElementById('co-auth').style.display='none';document.getElementById('co-step0').style.display='block';">← 아직 가입 안 했어요</p>
-    </div>
-    <!-- Step 2: 결제 -->
-    <div id="co-payment" style="display:none">
-        <h3>플랜 선택 & 결제</h3>
-        <div id="co-pay-msg" class="co-msg"></div>
-        <div class="co-field">
-            <label>플랜</label>
-            <select id="co-plan" onchange="updateCheckoutPrice()">
-                <option value="challenger_monthly">도전 1개월 이용권 - ₩19,500</option>
-                <option value="challenger_3m">도전 3개월 이용권 - ₩52,650</option>
-                <option value="challenger_6m">도전 6개월 이용권 - ₩97,110</option>
-                <option value="challenger_annual">도전 12개월 이용권 - ₩175,500</option>
-                <option value="passer_monthly">합격 1개월 이용권 - ₩34,500</option>
-                <option value="passer_3m">합격 3개월 이용권 - ₩93,150</option>
-                <option value="passer_6m">합격 6개월 이용권 - ₩171,810</option>
-                <option value="passer_annual">합격 12개월 이용권 - ₩310,500</option>
-                <option value="perfect_monthly">만점 1개월 이용권 - ₩49,500</option>
-                <option value="perfect_3m">만점 3개월 이용권 - ₩133,650</option>
-                <option value="perfect_6m">만점 6개월 이용권 - ₩246,510</option>
-                <option value="perfect_annual">만점 12개월 이용권 - ₩445,500</option>
-            </select>
-        </div>
-        <div class="co-plan-display">
-            <div class="plan-name-display" id="co-display-name">도전 1개월 이용권</div>
-            <div class="plan-price-display" id="co-display-price">₩19,500</div>
-        </div>
-        <button class="co-btn co-btn-primary" id="co-pay-btn" onclick="startCheckoutPayment()">결제하기</button>
-        <div class="co-toggle"><span id="co-user-email" style="color:#9ba3b5"></span></div>
-    </div>
-</div>
-</section>
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -1047,48 +980,6 @@ window.addEventListener('scroll',()=>{
 mobileCta.style.transform='translateY(100%)'
 mobileCta.style.opacity='0'
 mobileCta.style.transition='all .3s ease'
-</script>
-<script src="https://lite.payapp.kr/public/api/v2/payapp-lite.js"></script>
-<script>
-const API_BASE='https://english-exam-chatbot.onrender.com';
-let coToken=null,coPayAppUserId='';
-const CO_PRICES={
-  challenger_monthly:{amount:'₩19,500', label:'도전 1개월 이용권'},
-  challenger_3m:     {amount:'₩52,650', label:'도전 3개월 이용권'},
-  challenger_6m:     {amount:'₩97,110', label:'도전 6개월 이용권'},
-  challenger_annual: {amount:'₩175,500',label:'도전 12개월 이용권'},
-  passer_monthly:    {amount:'₩34,500', label:'합격 1개월 이용권'},
-  passer_3m:         {amount:'₩93,150', label:'합격 3개월 이용권'},
-  passer_6m:         {amount:'₩171,810',label:'합격 6개월 이용권'},
-  passer_annual:     {amount:'₩310,500',label:'합격 12개월 이용권'},
-  perfect_monthly:   {amount:'₩49,500', label:'만점 1개월 이용권'},
-  perfect_3m:        {amount:'₩133,650',label:'만점 3개월 이용권'},
-  perfect_6m:        {amount:'₩246,510',label:'만점 6개월 이용권'},
-  perfect_annual:    {amount:'₩445,500',label:'만점 12개월 이용권'}
-};
-(async function(){try{const r=await fetch(API_BASE+'/api/payment/plans');const d=await r.json();if(d.payapp&&d.payapp.userid)coPayAppUserId=d.payapp.userid;}catch(e){}})();
-// 추천 코드 URL 파라미터 처리 (?ref=CODE)
-(function(){var params=new URLSearchParams(window.location.search);var refCode=params.get('ref');if(refCode){var step0=document.getElementById('co-step0');var coAuth=document.getElementById('co-auth');if(step0)step0.style.display='none';if(coAuth)coAuth.style.display='block';var refInput=document.getElementById('co-referral');if(refInput){refInput.value=refCode.toUpperCase();/* [추천보너스 일시중단 2026-06-24] 화면 안내 문구 숨김(백엔드 전송은 유지). 재개 시 아래 줄 주석 해제 */ /*document.getElementById('co-referral-msg').innerHTML='<span style="color:#34d399">✓ 추천 링크로 접속! 가입하면 AI 질문 +3회 보너스</span>';*/}setTimeout(function(){document.getElementById('start').scrollIntoView({behavior:'smooth'});},500);}})();
-function selectPlan(t){
-  var btns=document.querySelectorAll('.pricing-toggle button');
-  var cycle='monthly';
-  for(var i=0;i<btns.length;i++){
-    if(btns[i].classList.contains('active')){
-      var labels=['monthly','3m','6m','annual'];
-      cycle=labels[i]||'monthly';
-      break;
-    }
-  }
-  var k=t+'_'+cycle;
-  document.getElementById('start').scrollIntoView({behavior:'smooth'});
-  setTimeout(function(){
-    if(coToken){document.getElementById('co-plan').value=k;updateCheckoutPrice();}
-    else{window._pendingPlan=k;}
-  },500);
-}
-async function doAuth(){var e=document.getElementById('co-email').value.trim(),refCode=(document.getElementById('co-referral').value||'').trim().toUpperCase(),msg=document.getElementById('co-auth-msg'),btn=document.getElementById('co-auth-btn');if(!e){msg.className='co-msg error';msg.textContent='이메일을 입력하세요.';return;}var emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;if(!emailRegex.test(e)){msg.className='co-msg error';msg.textContent='올바른 이메일 형식이 아닙니다.';return;}btn.disabled=true;btn.textContent='확인 중...';try{var body={email:e,name:e.split('@')[0]};if(refCode)body.referral_code=refCode;var res=await fetch(API_BASE+'/api/auth/thinkific',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var data=await res.json();if(data.success&&data.token){coToken=data.token;document.getElementById('co-auth').style.display='none';document.getElementById('co-payment').style.display='block';document.getElementById('co-user-email').textContent=e;if(data.is_new_user&&refCode){/* [추천보너스 일시중단 2026-06-24] 화면 안내 문구 숨김(백엔드 전송은 유지). 재개 시 주석 해제 */ /*document.getElementById('co-pay-msg').innerHTML='<span style="color:#34d399">✓ 추천 코드 적용! AI 질문 +3회 보너스 지급됨</span>';document.getElementById('co-pay-msg').className='co-msg';*/}if(window._pendingPlan){document.getElementById('co-plan').value=window._pendingPlan;updateCheckoutPrice();window._pendingPlan=null;}}else{msg.className='co-msg error';msg.textContent=data.error||'인증 실패';}}catch(x){msg.className='co-msg error';msg.textContent='서버 연결 오류. 잠시 후 다시 시도해주세요.';}btn.disabled=false;btn.textContent='다음 →';}
-function updateCheckoutPrice(){var v=document.getElementById('co-plan').value;document.getElementById('co-display-name').textContent=CO_PRICES[v].label;document.getElementById('co-display-price').textContent=CO_PRICES[v].amount;}
-async function startCheckoutPayment(){var s=document.getElementById('co-plan').value.split('_'),pt=s[0],bc=s[1],btn=document.getElementById('co-pay-btn'),msg=document.getElementById('co-pay-msg');btn.disabled=true;btn.textContent='결제 준비 중...';msg.className='co-msg';try{var res=await fetch(API_BASE+'/api/payment/prepare',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+coToken},body:JSON.stringify({plan_type:pt,billing_cycle:bc})});var data=await res.json();if(!data.success){msg.className='co-msg error';msg.textContent='결제 준비 실패: '+(data.error||'');btn.disabled=false;btn.textContent='결제하기';return;}var p=data.payapp_params;PayApp.setDefault('userid',coPayAppUserId);PayApp.setDefault('shopname','Key Trend');PayApp.setParam('goodname',p.goodname);PayApp.setParam('price',p.price);PayApp.setParam('feedbackurl',p.feedbackurl);PayApp.setParam('returnurl',p.returnurl||'https://www.keytrend.co.kr/payment/complete/');PayApp.setParam('var1',p.var1);PayApp.setParam('var2',p.var2);PayApp.setParam('checkretry','y');PayApp.setParam('smsuse','n');PayApp.setParam('redirectpay','1');PayApp.setParam('skip_cstpage','y');PayApp.payrequest();}catch(x){msg.className='co-msg error';msg.textContent='오류: '+x.message;}btn.disabled=false;btn.textContent='결제하기';}
 </script>
 <script src="https://english-exam-chatbot.onrender.com/support-widget.js?v=20260915.1"></script>
 <script>
