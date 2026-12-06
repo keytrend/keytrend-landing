@@ -105,6 +105,10 @@ body{
 /* ===== SECTIONS ===== */
 .section{padding:60px 0}
 @media(min-width:768px){.section{padding:80px 0}}
+.section.charge-gap-top{padding-bottom:30px}
+.section.charge-gap-bottom{padding-top:30px}
+.charge-gap-bottom .info-box{margin-top:20px}
+@media(min-width:768px){.section.charge-gap-top{padding-bottom:40px}.section.charge-gap-bottom{padding-top:40px}}
 .section-center{text-align:center}
 .section-title{font-family:var(--font-en);font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.4;margin-bottom:16px;letter-spacing:-.01em;word-break:keep-all}
 .section-title .hl{background:linear-gradient(135deg,var(--primary-bright),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -243,7 +247,7 @@ body{
 </section>
 
 <!-- INFO -->
-<section class="section guide-bg">
+<section class="section guide-bg charge-gap-top">
   <div class="container section-center">
     <h2 class="section-title">이용 안내</h2>
     <div class="info-box">
@@ -256,7 +260,7 @@ body{
 </section>
 
 <!-- 충전팩 결제 안내 -->
-<section class="section">
+<section class="section charge-gap-bottom">
   <div class="container section-center">
     <div class="info-box" style="text-align:center;font-weight:600;line-height:1.8;word-break:keep-all;">충전팩은 유료 구독 중인 회원이 카드로 결제할 수 있습니다. 위에서 원하는 충전팩의 「구매하기」를 눌러 주세요.</div>
   </div>
